@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Karen ❤️</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050005;
+    font-family: Arial, sans-serif;
+    color: white;
+    min-height: 100vh;
+}
+
+/* LOGIN PAGE */
+
+#login {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+#login h2 {
+    color: hotpink;
+    font-size: 35px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 20px deeppink;
+}
+
+#login p {
+    color: pink;
+    margin-bottom: 25px;
+}
+
+input {
+    padding: 15px;
+    width: 280px;
+    max-width: 100%;
+    border: 2px solid hotpink;
+    border-radius: 25px;
+    background: #1a0010;
+    color: white;
+    text-align: center;
+    font-size: 16px;
+    outline: none;
+}
+
+button {
+    margin-top: 20px;
+    padding: 14px 40px;
+    border: none;
+    border-radius: 30px;
+    background: hotpink;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: deeppink;
+    transform: scale(1.08);
+}
+
+#error {
+    color: #ff4d88;
+    margin-top: 15px;
+}
+
+/* MAIN PAGE */
+
+#main {
+    display: none;
+    min-height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 10px;
+    overflow: hidden;
+}
+
+.title {
+    color: hotpink;
+    font-size: clamp(25px, 5vw, 45px);
+    text-align: center;
+    margin-bottom: 25px;
+    text-shadow: 0 0 15px deeppink;
+}
+
+/* HEART PHOTO LAYOUT */
+
+.heart {
+    position: relative;
+    width: min(94vw, 650px);
+    height: min(75vw, 550px);
+    min-height: 330px;
+}
+
+/* PHOTO STYLE */
+
+.photo {
+    position: absolute;
+    width: clamp(65px, 14vw, 115px);
+    height: clamp(75px, 16vw, 130px);
+    object-fit: cover;
+    border: 3px solid #ff69b4;
+    border-radius: 13px;
+    box-shadow: 0 0 15px deeppink;
+
+    animation: float 3s ease-in-out infinite;
+    transition: 0.3s;
+}
+
+.photo:hover {
+    transform: scale(1.15);
+    z-index: 5;
+}
+
+/* 12 PHOTO POSITIONS */
+
+.p1 {
+    top: 8%;
+    left: 20%;
+}
+
+.p2 {
+    top: 0%;
+    left: 38%;
+}
+
+.p3 {
+    top: 0%;
+    right: 20%;
+}
+
+.p4 {
+    top: 15%;
+    left: 4%;
+}
+
+.p5 {
+    top: 15%;
+    right: 4%;
+}
+
+.p6 {
+    top: 35%;
+    left: 0%;
+}
+
+.p7 {
+    top: 35%;
+    right: 0%;
+}
+
+.p8 {
+    top: 55%;
+    left: 9%;
+}
+
+.p9 {
+    top: 55%;
+    right: 9%;
+}
+
+.p10 {
+    bottom: 8%;
+    left: 25%;
+}
+
+.p11 {
+    bottom: 0%;
+    left: 42%;
+}
+
+.p12 {
+    bottom: 8%;
+    right: 25%;
+}
+
+/* CENTER TEXT */
+
+.center-text {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 55%;
+    text-align: center;
+    z-index: 3;
+}
+
+.center-text h1 {
+    color: #ff69b4;
+    font-size: clamp(20px, 4vw, 38px);
+    text-shadow:
+        0 0 10px hotpink,
+        0 0 25px deeppink;
+    animation: heartbeat 1.5s infinite;
+}
+
+.center-text p {
+    color: pink;
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+/* ANIMATION */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        scale: 1;
+    }
+
+    50% {
+        scale: 1.08;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 450px) {
+
+    .heart {
+        width: 96vw;
+        height: 100vw;
+    }
+
+    .photo {
+        width: 65px;
+        height: 80px;
+    }
+
+    .center-text {
+        width: 48%;
+    }
+
+    .center-text h1 {
+        font-size: 19px;
+    }
+
+    .center-text p {
+        font-size: 11px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div id="login">
+
+    <h2>HELLO, KAREN! 💗</h2>
+
+    <p>Something special is waiting for you...</p>
+
+    <input
+        type="password"
+        id="password"
+        placeholder="Enter the password"
+    >
+
+    <button onclick="unlock()">UNLOCK ❤️</button>
+
+    <p id="error"></p>
+
+</div>
+
+
+<!-- MAIN WEBSITE -->
+
+<div id="main">
+
+    <h2 class="title">A LITTLE SURPRISE FOR YOU 💗</h2>
+
+    <div class="heart">
+
+        <!-- 12 PHOTOS -->
+
+        <img src="foto1.jpg" class="photo p1">
+        <img src="foto2.jpg" class="photo p2">
+        <img src="foto3.jpg" class="photo p3">
+        <img src="foto4.jpg" class="photo p4">
+        <img src="foto5.jpg" class="photo p5">
+        <img src="foto6.jpg" class="photo p6">
+        <img src="foto7.jpg" class="photo p7">
+        <img src="foto8.jpg" class="photo p8">
+        <img src="foto9.jpg" class="photo p9">
+        <img src="foto10.jpg" class="photo p10">
+        <img src="foto11.jpg" class="photo p11">
+        <img src="foto12.jpg" class="photo p12">
+
+        <!-- CENTER TEXT -->
+
+        <div class="center-text">
+
+            <h1>I LOVE YOU<br>KAREN ❤️</h1>
+
+            <p>You are special to me.</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// PASSWORD
+
+const correctPassword = "kafaren1610";
+
+function unlock() {
+
+    const input = document.getElementById("password").value;
+
+    if (input === correctPassword) {
+
+        document.getElementById("login").style.display = "none";
+
+        document.getElementById("main").style.display = "flex";
+
+    } else {
+
+        document.getElementById("error").innerText =
+            "Wrong password! Try again 💔";
+
+    }
+
+}
+
+// ENTER BUTTON
+
+document.getElementById("password").addEventListener("keypress", function(event) {
+
+    if (event.key === "Enter") {
+        unlock();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
